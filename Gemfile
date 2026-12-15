@@ -60,7 +60,7 @@ gem "activeadmin", "~> 3.2"
 
 gem "devise", "~> 4.9"
 
-gem "json", "< 3"
+gem "json", "< 4"
 
 gem "sassc-rails", "~> 2.1"
 
