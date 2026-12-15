@@ -1,0 +1,11 @@
+<h1>Review your order</h1>
+<p>Ship to <%= @order.address %>, <%= @order.city %>, <%= @order.province_code %> <%= @order.postal_code %></p>
+<%= render "orders/items", order: @order %>
+<%= render "orders/amounts", order: @order %>
+<%= form_with model: @shipping, url: checkout_path, method: :post do |form| %>
+  <% %i[address city postal_code province_id].each do |field| %>
+    <%= form.hidden_field field %>
+  <% end %>
+  <%= form.submit "Place order" %>
+<% end %>
+<p><%= link_to "Edit shipping address", new_checkout_path %></p>

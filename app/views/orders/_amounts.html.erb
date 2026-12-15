@@ -1,0 +1,8 @@
+<dl>
+  <dt>Subtotal</dt><dd><%= number_to_currency(order.subtotal_cents / 100.0) %></dd>
+  <% Order::TAXES.each do |tax| %>
+    <dt><%= tax.upcase %> (<%= number_to_percentage(order["#{tax}_rate"], precision: 3, strip_insignificant_zeros: true) %>)</dt>
+    <dd><%= number_to_currency(order["#{tax}_cents"] / 100.0) %></dd>
+  <% end %>
+  <dt>Total</dt><dd><strong><%= number_to_currency(order.total_cents / 100.0) %> CAD</strong></dd>
+</dl>

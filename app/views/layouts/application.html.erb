@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Shinchan Corner | Collectibles & Stationery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+    <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <%= stylesheet_link_tag "storefront", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+        <div class="shell header-inner">
+          <%= link_to "Shinchan Corner", root_path, class: "brand navbar-brand" %>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#shop-navigation" aria-controls="shop-navigation"
+                  aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="shop-navigation">
+            <div class="navbar-nav ms-md-auto gap-2 align-items-md-center">
+              <%= link_to "Shop", root_path, class: "nav-link" %>
+              <% if customer_signed_in? %>
+                <%= link_to "Orders", orders_path, class: "nav-link" %>
+                <%= link_to "Address", edit_address_path, class: "nav-link" %>
+                <%= button_to "Sign out", destroy_customer_session_path, method: :delete %>
+              <% else %>
+                <%= link_to "Sign in", new_customer_session_path, class: "nav-link" %>
+              <% end %>
+              <%= link_to "Cart", cart_path, class: "cart-link" %>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="shell">
+      <% if notice %><p role="status"><%= notice %></p><% end %>
+      <% if alert %><p role="alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+    <footer class="site-footer">
+      <div class="shell">Shinchan Corner · Winnipeg, Manitoba
+        <%= link_to "About", information_path("about") %>
+        <%= link_to "Contact", information_path("contact") %>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumbs">
+    <li><%= link_to "Shop", root_path %></li>
+    <% trail.each do |label, path| %>
+      <% if path %>
+        <li><%= link_to label, path %></li>
+      <% else %>
+        <li aria-current="page"><%= label %></li>
+      <% end %>
+    <% end %>
+  </ol>
+</nav>

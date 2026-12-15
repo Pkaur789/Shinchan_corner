@@ -1,0 +1,14 @@
+notebook:
+  name: Picnic Notebook
+  description: A lined notebook for school.
+  price_cents: 1000
+  stock: 10
+  on_sale: true
+  category: stationery
+plush:
+  name: Picnic Plush
+  description: A plush toy for collectors.
+  price_cents: 2000
+  stock: 10
+  on_sale: false
+  category: plush

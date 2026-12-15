@@ -1,0 +1,39 @@
+<section class="hero">
+  <div>
+    <h1>Find your next favourite.</h1>
+    <p>Shop collectible keychains, plush toys, stationery, and sticker packs.</p>
+    <a class="button" href="#catalogue">Browse the shop</a>
+  </div>
+</section>
+
+<section class="catalogue" id="catalogue">
+  <h2>Shop the collection</h2>
+
+  <nav class="chips" aria-label="Browse by category">
+    <% @categories.each do |category| %>
+      <%= link_to category.name, store_category_path(category) %>
+    <% end %>
+  </nav>
+
+  <%= form_with url: root_path, method: :get, class: "search-bar" do %>
+    <div>
+      <%= label_tag :q, "Search products" %>
+      <%= search_field_tag :q, @query, placeholder: "Try Picnic or Keychain" %>
+    </div>
+    <div>
+      <%= label_tag :category_id, "Category" %>
+      <%= select_tag :category_id,
+            options_from_collection_for_select(@categories, :id, :name, params[:category_id].presence&.to_i),
+            include_blank: "All categories" %>
+    </div>
+    <%= submit_tag "Search", name: nil %>
+  <% end %>
+
+  <nav class="filter-links" aria-label="Product filters">
+    <%= link_to "All products", root_path(anchor: "catalogue") %>
+    <%= link_to "On sale", root_path(filter: "sale", anchor: "catalogue") %>
+    <%= link_to "New arrivals", root_path(filter: "new", anchor: "catalogue") %>
+  </nav>
+
+  <%= render "listing", products: @products %>
+</section>

@@ -1,0 +1,9 @@
+<h1>Invoice #<%= @order.id %></h1>
+<p>Status: <%= @order.status.humanize %></p>
+<p>Ship to <%= @order.address %>, <%= @order.city %>, <%= @order.province_code %> <%= @order.postal_code %></p>
+<%= render "items", order: @order %>
+<%= render "amounts", order: @order %>
+<p><%= link_to "All orders", orders_path %></p>
+<% if @order.status == "new" && OrderPayment.enabled? %>
+  <%= button_to "Pay with Stripe (test mode)", payment_order_path(@order), data: { turbo: false } %>
+<% end %>

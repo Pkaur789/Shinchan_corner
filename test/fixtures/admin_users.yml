@@ -1,0 +1,4 @@
+primary:
+  email: admin-fixture@example.com
+secondary:
+  email: another-admin@example.com

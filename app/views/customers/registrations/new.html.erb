@@ -1,0 +1,10 @@
+<h1>Create an account</h1>
+<%= render "shared/errors", record: resource %>
+<%= form_with model: resource, url: registration_path(resource_name), class: "store-form" do |form| %>
+  <div><%= form.label :username %><%= form.text_field :username, required: true, autocomplete: "username" %></div>
+  <div><%= form.label :email %><%= form.email_field :email, required: true, autocomplete: "email" %></div>
+  <div><%= form.label :password %><%= form.password_field :password, required: true, autocomplete: "new-password" %></div>
+  <div><%= form.label :password_confirmation %><%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %></div>
+  <%= form.submit "Sign up" %>
+<% end %>
+<p><%= link_to "Already registered? Sign in", new_customer_session_path %></p>

@@ -1,0 +1,4 @@
+<div><%= form.label :address, "Street address" %><%= form.text_field :address, required: true, autocomplete: "street-address" %></div>
+<div><%= form.label :city %><%= form.text_field :city, required: true, autocomplete: "address-level2" %></div>
+<div><%= form.label :province_id, "Province or territory" %><%= form.collection_select :province_id, Province.order(:name), :id, :name, { prompt: "Select one" }, required: true %></div>
+<div><%= form.label :postal_code %><%= form.text_field :postal_code, required: true, autocomplete: "postal-code" %></div>

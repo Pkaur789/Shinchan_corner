@@ -1,0 +1,16 @@
+<div class="col">
+  <article class="product-card">
+    <%= link_to product_path(product) do %>
+      <% if product.image.attached? %>
+        <%= image_tag storefront_product_photo(product, :card), alt: "", class: "product-photo", loading: "lazy" %>
+      <% end %>
+      <div class="card-banner">
+        <span><%= product.category.name %></span>
+      </div>
+      <div class="card-details">
+        <h3><%= product.name %></h3>
+        <p><strong><%= number_to_currency(product.price_cents / 100.0) %></strong> CAD</p>
+      </div>
+    <% end %>
+  </article>
+</div>

@@ -1,0 +1,13 @@
+<h1>Checkout</h1>
+<ul>
+  <% @products.each do |product| %>
+    <li><%= product.name %> × <%= @cart.fetch(product.id.to_s) %></li>
+  <% end %>
+</ul>
+<p>Shipping is free. The invoice shows the taxes for your shipping province.</p>
+<%= render "shared/errors", record: @shipping %>
+<%= form_with model: @shipping, url: review_checkout_path, method: :post, class: "store-form" do |form| %>
+  <%= render "shared/address_fields", form: form %>
+  <%= form.submit "Review order and taxes" %>
+<% end %>
+<p><%= link_to "Back to cart", cart_path %></p>

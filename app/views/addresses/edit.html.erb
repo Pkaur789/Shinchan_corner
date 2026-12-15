@@ -1,0 +1,6 @@
+<h1>Shipping address</h1>
+<%= render "shared/errors", record: @customer %>
+<%= form_with model: @customer, url: address_path, method: :patch, class: "store-form" do |form| %>
+  <%= render "shared/address_fields", form: form %>
+  <%= form.submit "Save address" %>
+<% end %>

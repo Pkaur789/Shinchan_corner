@@ -1,0 +1,12 @@
+<%= render "shared/breadcrumbs", trail: [[@product.category.name, store_category_path(@product.category)], [@product.name, nil]] %>
+<h1><%= @product.name %></h1>
+<% if @product.image.attached? %>
+  <%= image_tag storefront_product_photo(@product, :detail), alt: @product.name, class: "detail-photo" %>
+<% end %>
+<p><%= @product.description %></p>
+<p><%= number_to_currency(@product.price_cents / 100.0) %> CAD</p>
+<p><%= @product.stock %> in stock</p>
+
+<%= button_to "Add to cart", cart_path,
+      params: { product_id: @product.id }, disabled: @product.stock.zero? %>
+<p><%= link_to "View cart", cart_path %></p>
