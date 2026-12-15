@@ -64,6 +64,6 @@ gem "json", "< 3"
 
 gem "sassc-rails", "~> 2.1"
 
-gem "stripe", "~> 18.0"
+gem "stripe", "~> 21.1"
 gem "image_processing", "~> 1.2"
 gem "aws-sdk-s3", "~> 1.0", require: false
