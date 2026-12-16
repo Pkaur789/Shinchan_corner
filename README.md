@@ -91,3 +91,23 @@ The first command exercises Rails requests and checks address validation, cart e
 ## Evidence still needed for a final mark
 
 JP verifies the score. Use your original Git history for 5.1, including the required commit count, branches, merges, and remote. This export has no Git history. Run final markup and responsive checks with JP. Actual Docker operation, S3, Stripe test checkout, and public hosting require a live demo. Third-party scraping/data import (1.7 and 1.8) are optional alternatives in the scoring menu and are not implemented. The earlier milestone credits and any deductions come from JP’s marking sheet.
+
+## Final marking checklist
+
+These totals are a demonstration plan. JP confirms the marks and any milestone adjustments.
+
+| Demonstration | Rubric items | Change from the previous estimate |
+|---|---|---:|
+| Local features already counted, with both starred deductions | See the table above | 68 starting estimate |
+| Model validations | 4.2.1 | +5 if approved, including removal of the 3-mark deduction |
+| Stripe test card checkout and paid-to-shipped transition | 3.3.1, 3.2.2 | +8 |
+| Run the working seeded store in local Docker | 5.7 | +4 |
+| Upload a product image via ActiveStorage to AWS S3 | 5.3 | +4 |
+| Validate rendered HTML, demonstrate consistent design, Bootstrap and responsive checkout | 4.1.1, 4.1.2, 4.1.6, 4.1.7 | +12 |
+| Demonstrate passing customer browser tests | 5.5 | +4 |
+
+This route reaches an estimated 105 before milestone adjustments if every listed item is awarded. It leaves the Git-history deduction in place. To get the Git-history marks, show authentic commits and branches from the project timeframe and the real merges JP asks for. A fresh repository upload gives JP the source.
+
+## GitHub Actions evidence
+
+After pushing to `main`, open **Actions → CI** on GitHub. The workflow runs the Rails tests and headless browser tests and builds and starts the production container. The Docker job checks the health endpoint, a rendered storefront and the seeded catalogue. For 5.7, also be ready to launch the storefront locally with the Docker commands above. Stripe, S3 and public hosting demos require their own configured environments.

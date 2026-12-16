@@ -1,5 +1,8 @@
 require "digest/md5"
 
+# Run attachment analysis and purges before seeding the next record on SQLite.
+ActiveJob::Base.queue_adapter = :inline
+
 if Rails.env.development? || (ENV["ADMIN_EMAIL"].present? && ENV["ADMIN_PASSWORD"].present?)
   AdminUser.find_or_create_by!(email: ENV.fetch("ADMIN_EMAIL", "admin@example.com")) do |admin|
     admin.password = ENV.fetch("ADMIN_PASSWORD", "password")
